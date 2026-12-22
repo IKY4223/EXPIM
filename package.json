@@ -1,0 +1,17 @@
+{
+  "name": "expim",
+  "version": "1.0.0",
+  "description": "EXPIM · Управленческая аналитика",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build-vercel.mjs",
+    "test": "node tests/finance.test.js"
+  },
+  "keywords": ["analytics", "management", "inventory"],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
