@@ -1,6 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "public",
+  "buildCommand": "node build-vercel.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {"source": "/analytics", "destination": "/index.html"},
+    {"source": "/receipts", "destination": "/index.html"},
+    {"source": "/sales", "destination": "/index.html"},
+    {"source": "/stock", "destination": "/index.html"},
+    {"source": "/finance", "destination": "/index.html"}
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Robots-Tag", "value": "noindex, nofollow"},
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}
+      ]
+    }
+  ],
   "functions": {"api/*.py": {"includeFiles": "database/**/*.sql"}}
 }

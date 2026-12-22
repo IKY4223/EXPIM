@@ -1,11 +1,13 @@
 import json
 import os
 import traceback
+from time import perf_counter
 from urllib.parse import parse_qsl
 from backend.core import dispatch
 
 def endpoint(path):
     def app(env, respond):
+        started = perf_counter()
         status = '200 OK'
         try:
             method = env['REQUEST_METHOD']
@@ -27,9 +29,19 @@ def endpoint(path):
             result = dispatch(method, path, params, body)
         except ValueError as exc:
             status, result = '400 Bad Request', {'error': str(exc)}
-        except Exception:
-            traceback.print_exc()
+        except Exception as exc:
+            if os.getenv('VERCEL'):
+                print(json.dumps({'event': 'expim.error', 'path': path, 'type': type(exc).__name__}), flush=True)
+            else:
+                traceback.print_exc()
             status, result = '500 Internal Server Error', {'error': 'Ошибка сервера. Проверьте подключение к базе и журнал приложения.'}
-        respond(status, [('Content-Type','application/json; charset=utf-8'), ('Cache-Control','no-store')])
-        return [json.dumps(result, ensure_ascii=False).encode()]
+        payload = json.dumps(result, ensure_ascii=False).encode()
+        duration = round((perf_counter() - started) * 1000, 2)
+        if os.getenv('VERCEL') and os.getenv('EXPIM_API_LOGS') == '1':
+            print(json.dumps({
+                'event': 'expim.api', 'path': path, 'status': int(status[:3]), 'duration_ms': duration
+            }), flush=True)
+        respond(status, [('Content-Type','application/json; charset=utf-8'), ('Cache-Control','no-store'),
+                         ('Server-Timing', f'app;dur={duration}')])
+        return [payload]
     return app

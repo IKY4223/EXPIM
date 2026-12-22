@@ -12,7 +12,11 @@ const pages = {
 $('nav').innerHTML=Object.entries(pages).map(([id,[name,path]])=>
   (id==='receipts'?'<small>ОПЕРАЦИИ</small>':id==='finance'?'<small>ОТЧЁТЫ</small>':'')+
   '<button data-go="'+id+'">'+svg(path)+name+'</button>').join('');
-let page='overview', data, filters={}, requestId=0;
+function pageFromUrl(){
+  const name=location.pathname.slice(1);
+  return Object.hasOwn(pages,name)?name:'overview';
+}
+let page=pageFromUrl(), data, filters={}, requestId=0;
 const escapeLabel = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const amountCells = row => financialFields.map(key => money(row[key]));
 function table(title,columns,rows) {
@@ -53,6 +57,7 @@ function content(){
 }
 function render(){
   $('h1').textContent=pages[page][0];
+  document.title='EXPIM · '+pages[page][0];
   document.querySelectorAll('nav button').forEach(b=>{
     b.classList.toggle('active',b.dataset.go===page);
     if(b.dataset.go===page)b.setAttribute('aria-current','page');
@@ -64,7 +69,15 @@ function render(){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');
-  if(b){page=b.dataset.go;render();window.scrollTo(0,0)}
+  if(!b || b.dataset.go===page || !Object.hasOwn(pages,b.dataset.go))return;
+  page=b.dataset.go;
+  history.pushState(null,'',page==='overview'?'/':'/'+page);
+  render();
+  window.scrollTo(0,0);
+});
+window.addEventListener('popstate',()=>{
+  page=pageFromUrl();
+  render();
 });
 async function api(url,options){
   const response = await fetch('/api/'+url,{signal:AbortSignal.timeout(20000),...options});
