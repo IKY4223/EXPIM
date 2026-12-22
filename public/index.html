@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXPIM · Управленческая аналитика</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/overview.css">
+<body>
+<aside><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 5h30l-5 6H1zm0 9h23l-5 6H1zm0 9h16l-5 6H1z"/></svg>EXPIM</div>
+<nav></nav><div class="profile"><b>РК</b><div>Руководитель<small>Демо-компания</small></div></div></aside>
+<main>
+<header><h1>Обзор</h1><div class="tools"><button id="period"></button><button class="primary" id="add" disabled>＋ Добавить операцию</button></div></header>
+<div id="saved" role="status"></div><div id="notice" role="status"></div><div id="view">Загрузка данных…</div></main>
+<dialog id="range" aria-labelledby="period-title"><form><h2 id="period-title">Отчётный период</h2><div class="pair"><label>Начало<input name="from" type="date"></label><label>Конец<input name="to" type="date"></label></div>
+<div class="actions"><button type="button" id="clear">Всё время</button><button class="primary">Применить</button></div></form></dialog>
+<dialog id="entry" aria-labelledby="entry-title"><form><h2 id="entry-title">Новая операция</h2>
+<div class="pair"><label>Тип операции<select name="kind"><option value="sales">Продажа</option><option value="receipts">Поступление</option></select></label><label>Дата<input type="date" required name="date"></label></div>
+<div class="pair"><label>Товар<select name="product"></select></label><label class="sale">Площадка<select name="market"></select></label></div>
+<div class="pair"><label>Количество, шт.<input name="qty" required type="number" min="1" max="100000" value="1"></label><label>Цена за штуку, ₽<input name="price" type="number" required min="0.01" step="0.01" max="10000000"></label></div>
+<fieldset class="sale"><legend>Расходы на всю продажу, ₽</legend><div class="pair"><label>Комиссия<input name="commission" type="number" step=".01" max="10000000" min="0" value="0" required></label><label>Логистика<input name="logistics" type="number" step=".01" max="10000000" min="0" value="0" required></label><label>Реклама<input name="ads" type="number" step=".01" max="10000000" min="0" value="0" required></label></div></fieldset>
+<div role="alert"></div><div class="actions"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+<script src="/finance.js"></script><script src="/overview.js"></script><script src="/app.js"></script></body></html>

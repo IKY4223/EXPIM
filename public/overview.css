@@ -1,0 +1,58 @@
+﻿.ov-root{container-type:inline-size;--ov-muted:#66758b;--ov-blue:#315efb;--ov-green:#079b80;color:#15243d}
+.ov-metrics,.ov-charts,.ov-tables{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ov-charts,.ov-tables{margin-top:18px;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr)}
+.ov-tables{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ov-root .ov-box{margin:0;min-width:0;border:1px solid #e3e8ef;border-radius:16px;background:white;box-shadow:0 2px 4px #23385d04;padding:21px}
+.ov-root .ov-card{display:block;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s}
+.ov-root .ov-card:hover{border-color:#99b2ff}
+.ov-card span,.ov-key,.ov-key span,.ov-cost,.ov-head{display:flex;align-items:center;gap:9px}
+.ov-card span{font-size:14px;color:#475970;font-weight:550}
+.ov-card i{display:grid;place-items:center;border-radius:10px;background:#eaf0ff;color:var(--ov-blue);width:34px;height:34px}
+.ov-card:nth-child(2) i{background:#e0f7f1;color:var(--ov-green)}
+.ov-card:nth-child(3) i{background:#fff3e5;color:#dd7315}
+.ov-card:last-child i{background:#f1ecff;color:#8257d9}
+.ov-card strong{display:block;font-size:clamp(22px,2.8cqw,32px);letter-spacing:-.035em;margin:11px 0 5px;line-height:1.18;overflow-wrap:anywhere}
+.ov-card small,.ov-ring small,.ov-key,.ov-cost span{color:var(--ov-muted);font-size:13px;font-weight:400}
+.ov-head{justify-content:space-between;flex-wrap:wrap}
+.ov-root h3{font-size:17px;letter-spacing:-.025em;margin:0;font-weight:650}
+.ov-root .ov-link{font:inherit;font-weight:550;font-size:13px;cursor:pointer;background:none;border:none;color:var(--ov-blue);padding:3px 0;white-space:nowrap}
+.ov-link:hover{text-decoration:underline}
+.ov-key{gap:20px;margin:18px 0 0}
+.ov-key i,.ov-cost i{display:block;width:9px;height:9px;border-radius:50%;background:var(--ov-blue)}
+.ov-key span+span i,.ov-point i+i{background:var(--ov-green)}
+.ov-chart{height:174px;margin:27px 20px 32px 58px;position:relative;font-size:12px;color:var(--ov-muted)}
+.ov-chart svg,.ov-gridline,.ov-point,.ov-point i,.ov-point span,.ov-gridline span,.ov-tip{position:absolute}
+.ov-chart svg{inset:0;overflow:visible}
+.ov-gridline{left:0;right:0;border-top:1px dashed #dfe6f0}
+.ov-gridline span{right:calc(100% + 11px);transform:translateY(-55%);white-space:nowrap}
+.ov-point{top:0;bottom:0;transform:translateX(-50%);cursor:crosshair}
+.ov-point i{width:10px;height:10px;background:var(--ov-blue);border:2px solid white;border-radius:50%;left:50%;transform:translate(-50%,-50%)}
+.ov-point span{top:calc(100% + 14px);left:50%;transform:translateX(-50%)}
+.ov-tip{display:none;top:18%;background:#172842;color:white;white-space:nowrap;padding:9px 13px;line-height:1.7;border-radius:10px;pointer-events:none}
+.ov-point:is(:hover,:focus){z-index:2}
+.ov-point:is(:hover,:focus) .ov-tip{display:block}
+.ov-ring{width:148px;position:relative;margin:15px auto 10px;text-align:center}
+.ov-ring svg{display:block;transform:rotate(-90deg);width:100%}
+.ov-ring div{position:absolute;inset:0;display:grid;align-content:center;gap:3px}
+.ov-ring b{font-size:18px;letter-spacing:-.035em}
+.ov-cost{font-size:13px;line-height:28px}
+.ov-cost b{font-weight:600;margin-left:auto}
+.ov-cost span{width:58px;text-align:right}
+.ov-scroll{overflow-x:auto;margin:16px -21px -10px}
+.ov-root table{font-size:13px;border-collapse:collapse;width:100%;white-space:nowrap}
+.ov-root :is(td,th){padding:14px 7px;border:0;text-align:right;text-transform:none;letter-spacing:0}
+.ov-root :is(td,th):first-child{text-align:left;padding-left:21px;font-weight:600}
+.ov-root :is(td,th):last-child{padding-right:21px}
+.ov-root th{background:#f7f9fc;font-weight:500;font-size:12px;color:var(--ov-muted);padding-block:10px}
+.ov-root tr+tr td{border-top:1px solid #edf0f5}
+.ov-loss{color:#b23343}
+.ov-gain{color:#078067;font-weight:600}
+.ov-empty{padding:50px 0;text-align:center;font-size:14px;color:var(--ov-muted)}
+@container(max-width:930px){.ov-tables{grid-template-columns:100%}.ov-root .ov-card{padding:16px}}
+@container(max-width:765px){.ov-charts{grid-template-columns:100%}.ov-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:470px){
+.ov-metrics{gap:9px}.ov-card i{display:none}.ov-card small{font-size:11px}
+.ov-root .ov-box{padding:14px}.ov-root .ov-card{padding:12px}
+.ov-chart{height:145px;margin-left:44px;margin-right:16px;font-size:10px}
+.ov-scroll{margin-inline:-14px}.ov-root h3{font-size:15px}.ov-root .ov-link{font-size:12px}
+}
