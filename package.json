@@ -8,10 +8,15 @@
     "build": "node build-vercel.mjs",
     "test": "node tests/finance.test.js"
   },
-  "keywords": ["analytics", "management", "inventory"],
+  "keywords": [
+    "analytics",
+    "management",
+    "inventory"
+  ],
   "author": "",
   "license": "UNLICENSED",
   "dependencies": {
-    "@vercel/analytics": "^1.4.1"
+    "@vercel/analytics": "^1.4.1",
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
