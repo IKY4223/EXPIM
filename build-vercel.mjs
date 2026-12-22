@@ -8,12 +8,11 @@ if (process.env.EXPIM_WEB_ANALYTICS === '1') {
     '<script defer src="/_vercel/insights/script.js"></script>'
   );
 }
-if (process.env.EXPIM_SPEED_INSIGHTS === '1') {
-  scripts.push(
-    '<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>',
-    '<script defer src="/_vercel/speed-insights/script.js"></script>'
-  );
-}
+// Speed Insights is now always enabled for Vercel deployments
+scripts.push(
+  '<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>',
+  '<script defer src="/_vercel/speed-insights/script.js"></script>'
+);
 
 const html = readFileSync('public/index.html', 'utf8');
 const marker = '<!-- VERCEL_METRICS -->';

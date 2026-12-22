@@ -30,13 +30,14 @@ class VercelTest(unittest.TestCase):
     def test_build_switches(self):
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copytree(ROOT / "public", Path(tmp) / "public")
-            for analytics, speed in [(1, 1), (0, 1), (1, 0), (0, 0)]:
+            for analytics in [0, 1]:
                 env = dict(os.environ, EXPIM_WEB_ANALYTICS=str(analytics),
-                           EXPIM_SPEED_INSIGHTS=str(speed), DATABASE_URL="private-db-placeholder")
+                           DATABASE_URL="private-db-placeholder")
                 subprocess.run(["node", str(ROOT / "build-vercel.mjs")], cwd=tmp, env=env, check=True)
                 html = (Path(tmp) / "dist/index.html").read_text(encoding="utf8")
                 self.assertEqual(html.count("/_vercel/insights/script.js"), analytics)
-                self.assertEqual(html.count("/_vercel/speed-insights/script.js"), speed)
+                # Speed Insights is now always enabled
+                self.assertEqual(html.count("/_vercel/speed-insights/script.js"), 1)
                 self.assertNotIn("private-db-placeholder", html)
 
     def test_logs_exclude_form_and_query(self):
